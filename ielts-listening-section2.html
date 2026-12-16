@@ -46,6 +46,15 @@
         .col-left { flex: 1; }
         .col-right { flex: 1; }
         .option-item { margin-bottom: 6px; }
+
+        .mc-option {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+.mc-option input[type="checkbox"] {
+    margin-right: 8px;
+}
     </style>
 </head>
 <body>
@@ -75,14 +84,11 @@
 </div>
 
 <p><strong>11-12</strong> Which TWO things does the speaker say about visiting the football stadium with children?</p>
-<ul>
-    <li>A. Children can get their photo taken with a football player.</li>
-    <li>B. There is a competition for children today.</li>
-    <li>C. Parents must stay with their children at all times.</li>
-    <li>D. Children will need sunhats and drinks.</li>
-    <li>E. The cafe has a special offer on meals for children.</li>
-</ul>
-<p>Answers: (11) <input type="text" class="answer-input" data-q="11" autocomplete="off" spellcheck="false"> (12) <input type="text" class="answer-input" data-q="12" autocomplete="off" spellcheck="false"></p>
+<div class="mc-option"><input type="checkbox" class="mc-check" data-q="11" data-val="A"> A. Children can get their photo taken with a football player.</div>
+<div class="mc-option"><input type="checkbox" class="mc-check" data-q="11" data-val="B"> B. There is a competition for children today.</div>
+<div class="mc-option"><input type="checkbox" class="mc-check" data-q="11" data-val="C"> C. Parents must stay with their children at all times.</div>
+<div class="mc-option"><input type="checkbox" class="mc-check" data-q="11" data-val="D"> D. Children will need sunhats and drinks.</div>
+<div class="mc-option"><input type="checkbox" class="mc-check" data-q="11" data-val="E"> E. The cafe has a special offer on meals for children.</div>
 
 <div class="instruction">
     <strong>Questions 13 and 14</strong><br>
@@ -90,14 +96,11 @@
 </div>
 
 <p><strong>13-14</strong> Which TWO features of the stadium tour are new this year?</p>
-<ul>
-    <li>A. VIP tour</li>
-    <li>B. 360 cinema experience</li>
-    <li>C. audio guide</li>
-    <li>D. dressing room tour</li>
-    <li>E. tours in other languages</li>
-</ul>
-<p>Answers: (13) <input type="text" class="answer-input" data-q="13" autocomplete="off" spellcheck="false"> (14) <input type="text" class="answer-input" data-q="14" autocomplete="off" spellcheck="false"></p>
+<div class="mc-option"><input type="checkbox" class="mc-check" data-q="13" data-val="A"> A. VIP tour</div>
+<div class="mc-option"><input type="checkbox" class="mc-check" data-q="13" data-val="B"> B. 360 cinema experience</div>
+<div class="mc-option"><input type="checkbox" class="mc-check" data-q="13" data-val="C"> C. audio guide</div>
+<div class="mc-option"><input type="checkbox" class="mc-check" data-q="13" data-val="D"> D. dressing room tour</div>
+<div class="mc-option"><input type="checkbox" class="mc-check" data-q="13" data-val="E"> E. tours in other languages</div>
 
 <div class="instruction">
     <strong>Questions 15–20</strong><br>
