@@ -286,7 +286,6 @@ document.getElementById('menuRemove').addEventListener('click', () => {
 
 function clearAll() {
     if (!confirm('⚠️ Clear all answers and highlights? This cannot be undone.')) return;
-    for (let q = 1; q <= 
     for (let q = 1; q <= 10; q++) {
         localStorage.removeItem(`${STORAGE_KEY}_q${q}`);
     }
