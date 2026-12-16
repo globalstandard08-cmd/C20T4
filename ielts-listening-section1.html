@@ -263,11 +263,23 @@ document.getElementById('menuAddNote').addEventListener('click', () => {
     if (!activeHighlight) {
         if (!currentRange) return;
         try {
-            const sp = document.createElement('span');
-            sp.className = 'highlight';
-            sp.textContent = currentRange.toString();
-            currentRange.deleteContents();
-            currentRange.insertNode(sp);
+            // Check if selection spans different items
+const startContainer = currentRange.startContainer;
+const endContainer = currentRange.endContainer;
+const startParent = startContainer.nodeType === Node.TEXT_NODE 
+    ? startContainer.parentElement : startContainer;
+const endParent = endContainer.nodeType === Node.TEXT_NODE 
+    ? endContainer.parentElement : endContainer;
+
+if (startParent !== endParent) {
+    alert('⚠️ Select only within ONE line or bullet point.');
+    return;
+}
+
+const sp = document.createElement('span');
+sp.className = 'highlight';
+currentRange.surroundContents(sp);
+
             activeHighlight = sp;
             window.getSelection().removeAllRanges();
             saveHighlights();
