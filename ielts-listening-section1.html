@@ -231,14 +231,30 @@ document.addEventListener('click', e => { if (!ctxMenu.contains(e.target)) ctxMe
 document.getElementById('menuHighlight').addEventListener('click', () => {
     if (!currentRange) return;
     try {
+        // Prevent highlighting across different elements
+        const startContainer = currentRange.startContainer;
+        const endContainer = currentRange.endContainer;
+        const startParent = startContainer.nodeType === Node.TEXT_NODE 
+            ? startContainer.parentElement : startContainer;
+        const endParent = endContainer.nodeType === Node.TEXT_NODE 
+            ? endContainer.parentElement : endContainer;
+        
+        // If selection spans different parents → block it
+        if (startParent !== endParent) {
+            alert('⚠️ Select only within ONE line or bullet point.\nDo NOT select across multiple lines or items!');
+            ctxMenu.style.display = 'none';
+            return;
+        }
+        
+        // Safe wrap — doesn't destroy structure
         const sp = document.createElement('span');
         sp.className = 'highlight';
-        sp.textContent = currentRange.toString();
-        currentRange.deleteContents();
-        currentRange.insertNode(sp);
+        currentRange.surroundContents(sp);
         window.getSelection().removeAllRanges();
         saveHighlights();
-    } catch { alert('⚠️ Select smaller text please.'); }
+    } catch { 
+        alert('⚠️ Select a shorter phrase — just a few words at a time.'); 
+    }
     ctxMenu.style.display = 'none';
 });
 
