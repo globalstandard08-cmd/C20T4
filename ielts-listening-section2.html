@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Listening — Test 2 — Section 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background-color: #f4f6f9; padding: 20px; line-height: 1.7; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; }
+        .header-bar { background-color: #1f3a5f; color: white; padding: 15px 25px; font-size: 18px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .content { padding: 25px 30px; }
+        h2 { color: #1f3a5f; margin: 0 0 20px; font-size: 22px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
+        h3 { color: #1f3a5f; margin: 20px 0 10px; font-size: 18px; }
+        .instruction { background-color: #f8fbfe; border-left: 4px solid #1f3a5f; padding: 15px; margin-bottom: 25px; border-radius: 4px; font-weight: 500; }
+        ul { margin-left: 25px; margin-bottom: 20px; line-height: 1.8; }
+        ul ul { margin-left: 20px; margin-bottom: 0; }
+        .answer-input { width: 60px; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; outline: none; transition: border-color 0.2s; margin: 0 5px; text-align: center; }
+        .answer-input:focus { border-color: #1f3a5f; box-shadow: 0 0 0 2px rgba(31,58,95,0.15); }
+        .highlight { background-color: #ffd700; padding: 2px 4px; border-radius: 2px; cursor: pointer; display: inline; position: relative; transition: background-color 0.2s; }
+        .highlight:hover { background-color: #ffeb3b; }
+        .note-marker { position: absolute; top: -8px; right: -8px; width: 18px; height: 18px; background: #1f3a5f; color: white; border-radius: 50%; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; z-index: 10; }
+        .context-menu { position: absolute; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.15); z-index: 9999; display: none; min-width: 180px; }
+        .context-menu div { padding: 10px 14px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #f0f0f0; }
+        .context-menu div:last-child { border-bottom: none; }
+        .context-menu div:hover { background: #f0f0f0; }
+        .note-box { position: absolute; width: 260px; min-height: 80px; background: #fffde7; border: 1px solid #f9d423; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); z-index: 9990; display: none; }
+        .note-header { background: #f9d423; padding: 6px 10px; font-size: 13px; font-weight: bold; cursor: move; display: flex; justify-content: space-between; align-items: center; color: #333; }
+        .note-close { cursor: pointer; font-weight: bold; font-size: 16px; line-height: 1; }
+        .note-textarea { width: 100%; min-height: 60px; border: none; padding: 10px; font-size: 14px; resize: vertical; background: transparent; outline: none; }
+        .question-status { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 30px 0 15px; padding: 12px 15px; background: #f0f2f5; border-radius: 4px; border: 1px solid #d0d5dd; }
+        .part-label { font-size: 11px; font-weight: 600; color: #1f3a5f; margin-right: 4px; margin-left: 8px; }
+        .q-indicator { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 3px; border: 1px solid #ddd; background: #e5e7eb; color: #333; font-size: 11px; cursor: pointer; transition: all 0.2s; }
+        .q-indicator.answered { background: #10b981; color: white; border-color: #10b981; }
+        .clear-btn { background-color: #dc2626; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+        .clear-btn:hover { background-color: #b91c1c; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; }
+        .back-main-btn { background-color: #6b7280; color: white; border: none; padding: 10px 18px; border-radius: 4px; font-size: 15px; text-decoration: none; display: inline-block; }
+        .back-main-btn:hover { background-color: #4b5563; }
+        .next-btn { background-color: #10b981; color: white; border: none; padding: 10px 18px; border-radius: 4px; font-size: 15px; text-decoration: none; display: inline-block; }
+        .next-btn:hover { background-color: #059669; }
+        p { margin-bottom: 10px; }
+        
+        /* Two-column layout for Q15-20 */
+        .two-column-wrapper { display: flex; gap: 30px; margin-top: 15px; }
+        .col-left { flex: 1; }
+        .col-right { flex: 1; }
+        .option-item { margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+    <div class="context-menu" id="contextMenu">
+        <div id="menuHighlight">🖍️ Highlight</div>
+        <div id="menuAddNote">📝 Add Note</div>
+        <div id="menuRemove">❌ Remove Highlight & Note</div>
+    </div>
+    <div class="note-box" id="noteBox">
+        <div class="note-header" id="noteDragHandle">
+            <span>📝 Note</span>
+            <span class="note-close" id="noteClose">×</span>
+        </div>
+        <textarea class="note-textarea" id="noteText" placeholder="Type your note here…"></textarea>
+    </div>
+    <div class="container">
+        <div class="header-bar">
+            <span>LISTENING — TEST 2 — SECTION 2</span>
+            <span style="font-size:15px; opacity:0.9;">Exam Mode</span>
+        </div>
+        <div class="content" id="passageArea">
+<h2>PART 2 — Questions 11–20</h2>
+
+<div class="instruction">
+    <strong>Questions 11 and 12</strong><br>
+    Choose <strong>TWO</strong> letters, A-E.
+</div>
+
+<p><strong>11-12</strong> Which TWO things does the speaker say about visiting the football stadium with children?</p>
+<ul>
+    <li>A. Children can get their photo taken with a football player.</li>
+    <li>B. There is a competition for children today.</li>
+    <li>C. Parents must stay with their children at all times.</li>
+    <li>D. Children will need sunhats and drinks.</li>
+    <li>E. The cafe has a special offer on meals for children.</li>
+</ul>
+<p>Answers: (11) <input type="text" class="answer-input" data-q="11" autocomplete="off" spellcheck="false"> (12) <input type="text" class="answer-input" data-q="12" autocomplete="off" spellcheck="false"></p>
+
+<div class="instruction">
+    <strong>Questions 13 and 14</strong><br>
+    Choose <strong>TWO</strong> letters, A-E.
+</div>
+
+<p><strong>13-14</strong> Which TWO features of the stadium tour are new this year?</p>
+<ul>
+    <li>A. VIP tour</li>
+    <li>B. 360 cinema experience</li>
+    <li>C. audio guide</li>
+    <li>D. dressing room tour</li>
+    <li>E. tours in other languages</li>
+</ul>
+<p>Answers: (13) <input type="text" class="answer-input" data-q="13" autocomplete="off" spellcheck="false"> (14) <input type="text" class="answer-input" data-q="14" autocomplete="off" spellcheck="false"></p>
+
+<div class="instruction">
+    <strong>Questions 15–20</strong><br>
+    Which event in the history of football in the UK took place in each of the following years?<br>
+    Choose <strong>SIX</strong> answers from the box and write the correct letter, A-H, next to Questions 15–20.
+</div>
+
+<div class="two-column-wrapper">
+    <!-- LEFT COLUMN: Questions -->
+    <div class="col-left">
+        <p><strong>Years</strong></p>
+        <p>15  1870  <input type="text" class="answer-input" data-q="15" autocomplete="off" spellcheck="false"></p>
+        <p>16  1874  <input type="text" class="answer-input" data-q="16" autocomplete="off" spellcheck="false"></p>
+        <p>17  1875  <input type="text" class="answer-input" data-q="17" autocomplete="off" spellcheck="false"></p>
+        <p>18  1877  <input type="text" class="answer-input" data-q="18" autocomplete="off" spellcheck="false"></p>
+        <p>19  1878  <input type="text" class="answer-input" data-q="19" autocomplete="off" spellcheck="false"></p>
+        <p>20  1880  <input type="text" class="answer-input" data-q="20" autocomplete="off" spellcheck="false"></p>
+    </div>
+    
+    <!-- RIGHT COLUMN: Options -->
+    <div class="col-right">
+        <p><strong>Events in the history of football</strong></p>
+        <p class="option-item">A  The introduction of pay for the players</p>
+        <p class="option-item">B  a change to the design of the goal</p>
+        <p class="option-item">C  the first use of lights for matches</p>
+        <p class="option-item">D  the introduction of goalkeepers</p>
+        <p class="option-item">E  the first International match</p>
+        <p class="option-item">F  two changes to the rules of the game</p>
+        <p class="option-item">G  the introduction of a fee for spectators</p>
+        <p class="option-item">H  an agreement on the length of a game</p>
+    </div>
+</div>
+<script>
+const STORAGE_KEY = 'Cambridge20_Test2_Listening_Section2';
+const passageId = 'listening-section2';
+let currentRange = null;
+let activeHighlight = null;
+
+function updateStatus() {
+    for (let q = 11; q <= 20; q++) {
+        const btn = document.querySelector(`.q-indicator[data-q="${q}"]`);
+        if (!btn) continue;
+        const input = document.querySelector(`.answer-input[data-q="${q}"]`);
+        const val = input ? input.value.trim() : '';
+        btn.classList.toggle('answered', val !== '');
+    }
+}
+
+function saveAnswer(q, val) {
+    localStorage.setItem(`${STORAGE_KEY}_q${q}`, val);
+    updateStatus();
+}
+
+function saveHighlights() {
+    const highlights = document.querySelectorAll('#passageArea .highlight');
+    const data = Array.from(highlights).map(h => ({
+        outerHTML: h.outerHTML,
+        note: h.getAttribute('data-note') || ''
+    }));
+    localStorage.setItem(`${passageId}_highlights`, JSON.stringify(data));
+}
+
+function loadHighlights() {}
+
+function isSelectionValid(sel) {
+    if (!sel || sel.isCollapsed || !sel.toString().trim()) return false;
+    try {
+        const r = sel.getRangeAt(0);
+        const p = r.commonAncestorContainer.nodeType === Node.TEXT_NODE
+            ? r.commonAncestorContainer.parentElement : r.commonAncestorContainer;
+        const inArea = document.getElementById('passageArea').contains(p);
+        const inInput = p.closest('input,textarea,button,select,.context-menu,.note-box');
+        return inArea && !inInput;
+    } catch { return false; }
+}
+
+const noteBox = document.getElementById('noteBox');
+const noteText = document.getElementById('noteText');
+const noteClose = document.getElementById('noteClose');
+let isDraggingNote = false, offsetX = 0, offsetY = 0;
+
+noteClose.addEventListener('click', () => { noteBox.style.display = 'none'; activeHighlight = null; });
+noteText.addEventListener('input', () => {
+    if (activeHighlight) {
+        activeHighlight.setAttribute('data-note', noteText.value);
+        saveHighlights();
+    }
+});
+document.addEventListener('mousedown', e => {
+    if (!e.target.closest('.note-header')) return;
+    isDraggingNote = true;
+    const rc = noteBox.getBoundingClientRect();
+    offsetX = e.clientX - rc.left;
+    offsetY = e.clientY - rc.top;
+});
+document.addEventListener('mousemove', e => {
+    if (!isDraggingNote) return;
+    noteBox.style.left = (e.clientX - offsetX) + 'px';
+    noteBox.style.top = (e.clientY - offsetY) + 'px';
+});
+document.addEventListener('mouseup', () => isDraggingNote = false);
+
+const ctxMenu = document.getElementById('contextMenu');
+document.addEventListener('contextmenu', e => {
+    const sel = window.getSelection();
+    const targetHl = e.target.closest('.highlight');
+    ctxMenu.style.display = 'none';
+    if (targetHl) {
+        e.preventDefault();
+        activeHighlight = targetHl;
+        const rc = targetHl.getBoundingClientRect();
+        ctxMenu.style.left = (rc.left + window.scrollX) + 'px';
+        ctxMenu.style.top = (rc.bottom + window.scrollY + 5) + 'px';
+        ctxMenu.style.display = 'block';
+        currentRange = null;
+    } else if (isSelectionValid(sel)) {
+        e.preventDefault();
+        currentRange = sel.getRangeAt(0).cloneRange();
+        const rc = currentRange.getBoundingClientRect();
+        ctxMenu.style.left = (rc.left + window.scrollX) + 'px';
+        ctxMenu.style.top = (rc.bottom + window.scrollY + 5) + 'px';
+        ctxMenu.style.display = 'block';
+        activeHighlight = null;
+    }
+});
+document.addEventListener('click', e => { if (!ctxMenu.contains(e.target)) ctxMenu.style.display = 'none'; });
+
+document.getElementById('menuHighlight').addEventListener('click', () => {
+    if (!currentRange) return;
+    try {
+        const startContainer = currentRange.startContainer;
+        const endContainer = currentRange.endContainer;
+        const startParent = startContainer.nodeType === Node.TEXT_NODE 
+            ? startContainer.parentElement : startContainer;
+        const endParent = endContainer.nodeType === Node.TEXT_NODE 
+            ? endContainer.parentElement : endContainer;
+        
+        if (startParent !== endParent) {
+            alert('⚠️ Select only within ONE line or bullet point.\nDo NOT select across multiple lines or items!');
+            ctxMenu.style.display = 'none';
+            return;
+        }
+        
+        const sp = document.createElement('span');
+        sp.className = 'highlight';
+        currentRange.surroundContents(sp);
+        window.getSelection().removeAllRanges();
+        saveHighlights();
+    } catch { alert('⚠️ Select
